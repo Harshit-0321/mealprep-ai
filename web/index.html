@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MealPrep AI</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+<link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+<header>
+  <a class="logo" href="#home"><svg viewBox="0 0 24 24"><path d="M6 14a4 4 0 1 1 1.5-7.7 5 5 0 0 1 9 0A4 4 0 1 1 18 14v6H6z"/><path d="M6 17h12"/></svg><span>MealPrep <b>AI</b></span></a>
+  <nav>
+    <a href="#home" class="on">Home</a>
+    <a href="#planner">Meal Planner</a>
+    <a href="#ideas">Recipes</a>
+    <a href="#nutrition">Nutrition</a>
+    <a href="#grocery">Grocery List</a>
+  </nav>
+  <div class="tools">
+    <input id="search" type="search" placeholder="Search recipes" hidden>
+    <button type="button" class="round" id="search-button" aria-label="Search recipes"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
+    <button type="button" class="round" data-soon="No notifications yet." aria-label="Notifications"><svg viewBox="0 0 24 24"><path d="M6 9a6 6 0 0 1 12 0c0 6 2 7 2 8H4c0-1 2-2 2-8M10 21h4"/></svg></button>
+    <span class="avatar">HR</span>
+  </div>
+</header>
+
+<main>
+<section id="home" class="hero">
+  <div class="hero-text">
+    <p class="kicker">PLAN • PREPARE • EAT BETTER</p>
+    <h1>Personalised<br>Meal Prep for<br>Your <em>Lifestyle</em></h1>
+    <p class="lead">AI-powered meal planning, tasty recipes,<br>smart grocery lists and nutrition tracking —<br>all in one place.</p>
+    <div class="buttons">
+      <a class="button solid" href="#planner">Plan My Meals →</a>
+      <button type="button" class="button" id="how">▷ How it Works</button>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="features">
+    <a href="#planner"><i>📋</i><span><b>Personalised Meal Plans</b><small>Based on your goals &amp; diet</small></span></a>
+    <a href="#ideas"><i>👨‍🍳</i><span><b>Recipe Suggestions</b><small>Healthy, quick &amp; delicious</small></span></a>
+    <a href="#grocery"><i>🛒</i><span><b>Grocery List</b><small>Built from your recipes</small></span></a>
+    <a href="#nutrition"><i>📊</i><span><b>Nutrition Tracking</b><small>Calories, macros &amp; vitamins</small></span></a>
+  </div>
+
+  <h2>Choose Your Goal</h2>
+  <div class="goals" id="goals">
+    <button type="button" data-goal="build muscle"><i>🏋️</i><span>Build Muscle</span><img src="/static/img/g-muscle.jpg" alt=""></button>
+    <button type="button" data-goal="lose fat"><i>🔥</i><span>Lose Fat</span><img src="/static/img/g-fat.jpg" alt=""></button>
+    <button type="button" data-goal="stay healthy"><i>♡</i><span>Stay Healthy</span><img src="/static/img/g-healthy.jpg" alt=""></button>
+    <button type="button" data-goal="eat clean"><i>🍃</i><span>Eat Clean</span><img src="/static/img/g-clean.jpg" alt=""></button>
+    <button type="button" data-goal="save time"><i>🕒</i><span>Save Time</span><img src="/static/img/g-time.jpg" alt=""></button>
+  </div>
+
+  <div class="ideas-head" id="ideas">
+    <h2>Explore Meal Ideas</h2>
+    <div class="tabs" id="tabs"></div>
+    <button type="button" class="more" id="more">See More Recipes →</button>
+  </div>
+  <div class="cards" id="ideas-cards"></div>
+
+  <section id="planner" class="panel">
+    <h2>Meal Planner</h2>
+    <p class="warn">AI can be wrong. Check labels for allergens and check food is fresh before eating.</p>
+    <div class="columns">
+      <div>
+        <h3>1. Upload a food or fridge photo</h3>
+        <label class="drop"><input type="file" id="photo" accept="image/jpeg,image/png,image/webp"><img id="preview" alt="" hidden><span id="drop-text">Click to choose a photo</span></label>
+        <button type="button" class="button solid" id="find" disabled>Find ingredients</button>
+      </div>
+      <div>
+        <h3>2. Fix the list (one item per line)</h3>
+        <textarea id="list" rows="8" placeholder="egg&#10;tomato&#10;rice"></textarea>
+      </div>
+      <div>
+        <h3>3. Your preferences</h3>
+        <label>Goal<select id="goal"><option value="">No particular goal</option><option value="build muscle">Build muscle</option><option value="lose fat">Lose fat</option><option value="stay healthy">Stay healthy</option><option value="eat clean">Eat clean</option><option value="save time">Save time</option></select></label>
+        <label>Diet<select id="diet"><option>no restriction</option><option>vegetarian</option><option>vegan</option><option>pescatarian</option><option>halal</option><option>gluten free</option></select></label>
+        <label>Allergies (separate with commas)<input id="allergies" type="text"></label>
+        <button type="button" class="button solid" id="suggest">Suggest recipes</button>
+      </div>
+    </div>
+    <p id="status" role="status"></p>
+    <div class="cards" id="results"></div>
+  </section>
+
+  <div class="columns two">
+    <section id="grocery" class="panel">
+      <h2>Grocery List</h2>
+      <ul id="grocery-list"></ul>
+      <form id="grocery-form"><input type="text" placeholder="Add an item"><button class="button solid">Add</button></form>
+    </section>
+    <section id="nutrition" class="panel">
+      <h2>Today's Nutrition</h2>
+      <p class="totals"><span><b id="total-kcal">0</b> kcal</span><span><b id="total-protein">0</b> g protein</span><span><b id="total-carbs">0</b> g carbs</span><span><b id="total-fat">0</b> g fat</span></p>
+      <p id="total-vitamins"></p>
+      <ul id="eaten"></ul>
+      <p class="small">Figures are rough estimates, not measurements.</p>
+    </section>
+  </div>
+</div>
+</main>
+
+<dialog id="modal"><button type="button" class="close" aria-label="Close">×</button><div id="modal-body"></div></dialog>
+<div id="toast" role="status"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>
